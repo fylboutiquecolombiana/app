@@ -34,9 +34,14 @@
   <script>
     const appUrl = "https://script.google.com/macros/s/AKfycbxR2Vc2tA-kNSO1EZIRTluJmiu4X4cwEJq63jl00ugM8QgMXfi95HzDSaygY86VGCMV/exec";
 
-    // Transmitir los parámetros del producto a Apps Script.
+    // Conservar los parámetros existentes (UTM y enlaces a productos) y
+    // transmitir la página de entrada y el referente original a Apps Script.
+    const params = new URLSearchParams(window.location.search);
+    params.set("utm_landing", window.location.pathname || "/");
+    params.set("utm_referrer", document.referrer || "");
+    const query = params.toString();
     document.getElementById("tienda").src =
-      appUrl + window.location.search;
+      appUrl + (query ? "?" + query : "");
   </script>
 
 </body>
