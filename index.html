@@ -4,8 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>FyL Boutique Colombiana</title>
 
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Compra en FyL Boutique Colombiana.">
+
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/png" href="./favicon1.png?v=2">
   <link rel="apple-touch-icon" href="./favicon1.png">
 
@@ -22,8 +27,25 @@
       height: 100%;
       border: none;
     }
+
+    #installApp {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      right: 15px;
+      bottom: 15px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 25px;
+      background: #222;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,.25);
+    }
   </style>
 </head>
+
 <body>
 
   <iframe
@@ -31,17 +53,55 @@
     allow="web-share">
   </iframe>
 
+  <button id="installApp">Instalar FyL</button>
+
   <script>
     const appUrl = "https://script.google.com/macros/s/AKfycbxR2Vc2tA-kNSO1EZIRTluJmiu4X4cwEJq63jl00ugM8QgMXfi95HzDSaygY86VGCMV/exec";
 
-    // Conservar los parámetros existentes (UTM y enlaces a productos) y
-    // transmitir la página de entrada y el referente original a Apps Script.
+    // Conservar parámetros existentes y transmitir información UTM.
     const params = new URLSearchParams(window.location.search);
     params.set("utm_landing", window.location.pathname || "/");
     params.set("utm_referrer", document.referrer || "");
+
     const query = params.toString();
+
     document.getElementById("tienda").src =
       appUrl + (query ? "?" + query : "");
+
+    // Registrar el Service Worker.
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.error("Error PWA:", error));
+      });
+    }
+
+    // Instalación en Chrome y Edge.
+    let deferredPrompt;
+    const installButton = document.getElementById("installApp");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      deferredPrompt = event;
+      installButton.style.display = "block";
+    });
+
+    installButton.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+
+      deferredPrompt.prompt();
+
+      await deferredPrompt.userChoice;
+
+      deferredPrompt = null;
+      installButton.style.display = "none";
+    });
+
+    // Ocultar botón cuando ya está instalada.
+    window.addEventListener("appinstalled", () => {
+      installButton.style.display = "none";
+      deferredPrompt = null;
+    });
   </script>
 
 </body>
