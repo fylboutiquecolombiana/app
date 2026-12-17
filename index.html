@@ -1,109 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>FyL Boutique Colombiana</title>
-
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Compra en FyL Boutique Colombiana.">
-
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" href="./favicon1.png?v=2">
-  <link rel="apple-touch-icon" href="./favicon1.png">
-
-  <style>
-    body, html {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      overflow: hidden;
-    }
-
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    #installApp {
-  display: none;
-  position: fixed;
-  z-index: 9999;
-  right: 15px;
-  bottom: 440px;
-  padding: 5px 10px;
-  border: 2px solid #000080;
-  border-radius: 25px;
-  background: transparent;
-  color: #000080;
-  font-size: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: none;
-}
-  </style>
-</head>
-
-<body>
-
-  <iframe
-    id="tienda"
-    allow="web-share">
-  </iframe>
-
-  <button id="installApp">Instalar FyL</button>
-
   <script>
-    const appUrl = "https://script.google.com/macros/s/AKfycbxR2Vc2tA-kNSO1EZIRTluJmiu4X4cwEJq63jl00ugM8QgMXfi95HzDSaygY86VGCMV/exec";
-
-    // Conservar parámetros existentes y transmitir información UTM.
-    const params = new URLSearchParams(window.location.search);
-    params.set("utm_landing", window.location.pathname || "/");
-    params.set("utm_referrer", document.referrer || "");
-
-    const query = params.toString();
-
-    document.getElementById("tienda").src =
-      appUrl + (query ? "?" + query : "");
-
-    // Registrar el Service Worker.
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-          .catch(error => console.error("Error PWA:", error));
-      });
-    }
-
-    // Instalación en Chrome y Edge.
-    let deferredPrompt;
-    const installButton = document.getElementById("installApp");
-
-    window.addEventListener("beforeinstallprompt", (event) => {
-      event.preventDefault();
-      deferredPrompt = event;
-      installButton.style.display = "block";
-    });
-
-    installButton.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-
-      deferredPrompt.prompt();
-
-      await deferredPrompt.userChoice;
-
-      deferredPrompt = null;
-      installButton.style.display = "none";
-    });
-
-    // Ocultar botón cuando ya está instalada.
-    window.addEventListener("appinstalled", () => {
-      installButton.style.display = "none";
-      deferredPrompt = null;
-    });
+    (function () {
+      var target = "https://fylboutiquecolombiana.ai.studio/";
+      var search = window.location.search || "";
+      var hash = window.location.hash || "";
+      window.location.replace(target + search + hash);
+    })();
   </script>
-
+</head>
+<body style="font-family:system-ui,sans-serif;background:#F6EEDF;color:#1F3A6B;display:grid;place-items:center;min-height:100vh;margin:0;padding:24px;text-align:center;">
+  <div>
+    <p>Redirigiendo a FyL Boutique Colombiana…</p>
+    <p><a id="lnk" href="https://fylboutiquecolombiana.ai.studio/" style="color:#1F3A6B;font-weight:600;">Entrar a la tienda</a></p>
+  </div>
+  <script>
+    var a = document.getElementById("lnk");
+    if (a) a.href = "https://fylboutiquecolombiana.ai.studio/" + (window.location.search || "") + (window.location.hash || "");
+  </script>
 </body>
 </html>
